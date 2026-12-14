@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily English reader: news summary main article plus international hot topics.">
+<title>Friday Brief: Chip Controls, Rust 1.100, and an Open-Source Agent Browser — Daily English</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3Crect x='13' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6f3ec; --card:#fffdf9; --trans:#edf1ea;
+    --ink:#22271f; --muted:#667063; --line:#d9d3c2;
+    --accent:#356b5a; --accent-soft:#e2ece6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; padding:24px 16px 56px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{padding:18px 4px 18px;border-bottom:1px solid var(--line)}
+  .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
+  .meta span::before{content:"·";margin-right:8px;color:var(--line)}
+  .meta span:first-child::before{content:"";margin:0}
+  h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:26px;line-height:1.35;max-width:24em}
+  @media(min-width:768px){h1{font-size:32px}}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 4px 4px}
+  .controls button{
+    min-height:44px;padding:9px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--accent);background:var(--card);color:var(--accent);
+    font-size:13.5px;font-weight:600;font-family:inherit;
+  }
+  .controls button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--accent);margin:26px 4px 12px}
+  .label .rule{flex:1;height:1px;background:var(--line)}
+
+  .bilingual{display:grid;gap:16px}
+  @media(min-width:860px){
+    .bilingual{grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+    .bilingual.no-trans{grid-template-columns:1fr}
+  }
+  .en-col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .zh-col{background:var(--trans);border-radius:10px;padding:18px 20px}
+  .bilingual.no-trans .zh-col{display:none}
+  .en-col p{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.85;margin-bottom:14px}
+  .en-col p:last-child{margin-bottom:0}
+  .zh-col p{font-size:15px;color:#33382f;margin-bottom:14px}
+  .zh-col p:last-child{margin-bottom:0}
+  .col-title{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+
+  .vocab-block.no-vocab{display:none}
+  .vocab{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.vocab{grid-template-columns:1fr 1fr}}
+  .v-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .v-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .v-word{font-weight:700;font-size:15.5px}
+  .v-pos{font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px}
+  .v-mean{font-size:14px;margin-top:4px}
+  .v-use{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .hot-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .hot-item h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.4;margin-bottom:8px}
+  .hot-body{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.85;margin-bottom:10px}
+  .hot-quotes{list-style:none;display:grid;gap:10px}
+  .hot-quote{background:var(--trans);border-radius:8px;padding:10px 12px;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75}
+  .hot-tag{display:inline-block;font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px;margin-top:6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .hot-note{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="meta">
+      <span>Main: Type ④ News Summary</span>
+      <span>Topic: Tech Policy · Developer Tooling</span>
+      <span>~112 words</span>
+      <span>Hot: 2 items</span>
+      <span>2026-11-13 17:30</span>
+    </div>
+    <h1>Friday Brief: Chip Controls, Rust 1.100, and an Open-Source Agent Browser</h1>
+  </header>
+
+  <div class="controls" role="group" aria-label="Reading view toggles">
+    <button id="btnTrans" type="button" aria-pressed="false">Show Translation</button>
+    <button id="btnVocab" type="button" aria-pressed="false">Show Vocabulary</button>
+    <button id="btnSelf" type="button" aria-pressed="false">Show All</button>
+  </div>
+
+  <div class="label"><span>English Text</span><span class="rule"></span></div>
+  <section class="bilingual no-trans" id="bilingual">
+    <div class="en-col">
+      <p>On November 12&ndash;13, 2026, technology news centered on policy and developer tooling. OpenAI privately backed several bipartisan US proposals that would tighten limits on China&rsquo;s access to advanced AI chips and chipmaking equipment; one proposal would also oversee GPUs rented through overseas data centers.</p>
+      <p>The Rust team shipped Rust 1.100, stabilizing the never type, the core allocator API, and Cargo cooldowns that hold back freshly published crates. Cloudflare open-sourced Kitesurf, its browser engine for AI agents, under Apache 2.0; it runs on Workers, parses HTML, applies CSS, executes JavaScript, and renders screenshots without a browser container.</p>
+    </div>
+    <div class="zh-col">
+      <div class="col-title">中文译文</div>
+      <p>2026 年 11 月 12 日至 13 日，科技新闻主要围绕政策与开发者工具展开。OpenAI 私下表态支持美国若干跨党派提案，这些提案将收紧中国获取先进 AI 芯片与芯片制造设备的限制；其中一项提案还将监管通过海外数据中心租用的 GPU。</p>
+      <p>Rust 团队发布了 Rust 1.100，将 never 类型、核心分配器 API 以及 Cargo 依赖冷却期纳入稳定版，后者可暂缓采用刚发布的 crate。Cloudflare 以 Apache 2.0 许可开源了面向 AI 智能体的浏览器引擎 Kitesurf；它运行在 Workers 上，可解析 HTML、应用 CSS、执行 JavaScript，并在不使用浏览器容器的情况下渲染截图。</p>
+    </div>
+  </section>
+
+  <div class="vocab-block no-vocab" id="vocabBlock">
+    <div class="label"><span>Key Vocabulary &amp; Phrases</span><span class="rule"></span></div>
+    <section class="vocab">
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">bipartisan</span><span class="v-pos">adj.</span></div>
+        <div class="v-mean">两党的；跨党派的</div>
+        <div class="v-use">bipartisan proposals 跨党派提案</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">tighten limits</span><span class="v-pos">phrase</span></div>
+        <div class="v-mean">收紧限制；加强管控</div>
+        <div class="v-use">tighten limits on exports 收紧出口限制</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">chipmaking equipment</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">芯片制造设备</div>
+        <div class="v-use">advanced semiconductor manufacturing equipment 先进半导体制造设备</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">overseas data center</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">海外数据中心</div>
+        <div class="v-use">rent GPUs from overseas data centers 从海外数据中心租用 GPU</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">stabilize</span><span class="v-pos">v.</span></div>
+        <div class="v-mean">使稳定；进入稳定版</div>
+        <div class="v-use">The API has been stabilized. 该 API 已进入稳定版。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">dependency cooldown</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">依赖冷却期；暂缓采用刚发布的软件包</div>
+        <div class="v-use">Cargo min-publish-age acts as a dependency cooldown. Cargo 的最小发布年龄相当于依赖冷却期。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">freshly published</span><span class="v-pos">adj. phrase</span></div>
+        <div class="v-mean">刚发布的；新上线的</div>
+        <div class="v-use">a freshly published crate 刚发布的 crate 包</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">render screenshots</span><span class="v-pos">v. phrase</span></div>
+        <div class="v-mean">渲染截图；生成页面截图</div>
+        <div class="v-use">The engine renders screenshots without a browser container. 该引擎无需浏览器容器即可渲染截图。</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="label"><span>Hot Topics</span><span class="rule"></span></div>
+  <section class="hot-topics">
+
+    <article class="hot-item">
+      <h3>OpenAI Backs Bipartisan US Proposals Tightening China AI Chip and Equipment Controls</h3>
+      <p class="hot-body">On November 12, 2026, reporting summarized by TokenPost and citing Bloomberg and Punchbowl News said OpenAI had privately told US lawmakers it supports bipartisan proposals to restrict China&rsquo;s access to advanced AI chips and chipmaking equipment. The package includes the AI Overwatch Act, the Chip Security Act, the MATCH Act, and a remote-access measure targeting GPUs rented through overseas data centers. OpenAI Global Affairs Chief Chris Lehane said stronger controls would give the United States and allies more time to set AI safety standards, oversight systems, and international coordination.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          &ldquo;Stronger controls would give the United States and its allies more time to establish AI safety standards, oversight systems and international coordination.&rdquo;
+          <span class="hot-tag">Company global-affairs statement · supportive</span>
+        </li>
+        <li class="hot-quote">
+          Supporters argue advanced chips can be used for military and intelligence purposes as well as large-scale AI computing.
+          <span class="hot-tag">Policy framing · supportive rationale</span>
+        </li>
+        <li class="hot-quote">
+          Critics and some suppliers warn that continued US sales protect American business in China, while tight restrictions could push buyers toward domestic semiconductor suppliers.
+          <span class="hot-tag">Industry view · caution</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：美国会跨党派提案收紧对华先进 AI 芯片与制造设备限制，并触及通过海外数据中心租用的 GPU；OpenAI 私下表态支持。本条中立转述政策讨论，不代表立场。</p>
+    </article>
+
+    <article class="hot-item">
+      <h3>Rust 1.100 Reaches Stable: Never Type, Allocator API, and Cargo Cooldowns</h3>
+      <p class="hot-body">On November 12, 2026, the Rust Release Team shipped Rust 1.100.0. The never type, written as an exclamation mark, can now be named anywhere in stable code after about a decade of work. The core custom allocator API is stable through a new Allocator trait, and Cargo gains min-publish-age, a cooldown that skips crate versions younger than a configured age during dependency resolution.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          The never type describes a computation that produces no value; Infallible is now an alias for it, and most existing APIs accept the new spelling.
+          <span class="hot-tag">Official release note · factual</span>
+        </li>
+        <li class="hot-quote">
+          A cooldown reduces exposure to poisoned crate releases, but it does not replace reviewing dependency updates; urgent security updates may need a manual override.
+          <span class="hot-tag">Developer analysis · caution</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：Rust 1.100 是该语言第 100 个稳定版本：never 类型、自定义分配器核心 API 进入稳定，Cargo 新增新包冷却期以缓解供应链风险。</p>
+    </article>
+
+  </section>
+
+  <footer>Daily English · Type ④ news-summary main article + 2 verified hot topics; Translation and Vocabulary hidden by default. Facts summarized from TokenPost/Bloomberg/Punchbowl reporting, Rust 1.100 release notes and Cloudflare developer docs, Nov 12–13, 2026.</footer>
+</div>
+
+<script>
+(function(){
+  var bilingual = document.getElementById('bilingual');
+  var vocabBlock = document.getElementById('vocabBlock');
+  var btnTrans = document.getElementById('btnTrans');
+  var btnVocab = document.getElementById('btnVocab');
+  var btnSelf = document.getElementById('btnSelf');
+  var state = { trans: false, vocab: false };
+
+  function render(){
+    bilingual.classList.toggle('no-trans', !state.trans);
+    vocabBlock.classList.toggle('no-vocab', !state.vocab);
+    btnTrans.setAttribute('aria-pressed', String(state.trans));
+    btnTrans.textContent = state.trans ? 'Hide Translation' : 'Show Translation';
+    btnVocab.setAttribute('aria-pressed', String(state.vocab));
+    btnVocab.textContent = state.vocab ? 'Hide Vocabulary' : 'Show Vocabulary';
+    var allShown = state.trans && state.vocab;
+    btnSelf.setAttribute('aria-pressed', String(allShown));
+    btnSelf.textContent = allShown ? 'English Only' : 'Show All';
+  }
+  btnTrans.addEventListener('click', function(){ state.trans = !state.trans; render(); });
+  btnVocab.addEventListener('click', function(){ state.vocab = !state.vocab; render(); });
+  btnSelf.addEventListener('click', function(){
+    if(state.trans && state.vocab){ state.trans = false; state.vocab = false; }
+    else { state.trans = true; state.vocab = true; }
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

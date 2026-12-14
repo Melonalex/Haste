@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily English reader: news digest main article plus international hot topics.">
+<title>Monday Brief: NVIDIA Comeback Talk, White House Reporting Relief, and a Microsoft Research Exit — Daily English</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3Crect x='13' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6f3ec; --card:#fffdf9; --trans:#edf1ea;
+    --ink:#22271f; --muted:#667063; --line:#d9d3c2;
+    --accent:#356b5a; --accent-soft:#e2ece6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; padding:24px 16px 56px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{padding:18px 4px 18px;border-bottom:1px solid var(--line)}
+  .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
+  .meta span::before{content:"·";margin-right:8px;color:var(--line)}
+  .meta span:first-child::before{content:"";margin:0}
+  h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:26px;line-height:1.35;max-width:24em}
+  @media(min-width:768px){h1{font-size:32px}}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 4px 4px}
+  .controls button{
+    min-height:44px;padding:9px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--accent);background:var(--card);color:var(--accent);
+    font-size:13.5px;font-weight:600;font-family:inherit;
+  }
+  .controls button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--accent);margin:26px 4px 12px}
+  .label .rule{flex:1;height:1px;background:var(--line)}
+
+  .bilingual{display:grid;gap:16px}
+  @media(min-width:860px){
+    .bilingual{grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+    .bilingual.no-trans{grid-template-columns:1fr}
+  }
+  .en-col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .zh-col{background:var(--trans);border-radius:10px;padding:18px 20px}
+  .bilingual.no-trans .zh-col{display:none}
+  .en-col p{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.85;margin-bottom:14px}
+  .en-col p:last-child{margin-bottom:0}
+  .zh-col p{font-size:15px;color:#33382f;margin-bottom:14px}
+  .zh-col p:last-child{margin-bottom:0}
+  .col-title{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+
+  .vocab-block.no-vocab{display:none}
+  .vocab{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.vocab{grid-template-columns:1fr 1fr}}
+  .v-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .v-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .v-word{font-weight:700;font-size:15.5px}
+  .v-pos{font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px}
+  .v-mean{font-size:14px;margin-top:4px}
+  .v-use{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .hot-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .hot-item h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.4;margin-bottom:8px}
+  .hot-body{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.85;margin-bottom:10px}
+  .hot-quotes{list-style:none;display:grid;gap:10px}
+  .hot-quote{background:var(--trans);border-radius:8px;padding:10px 12px;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75}
+  .hot-tag{display:inline-block;font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px;margin-top:6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .hot-note{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="meta">
+      <span>Main: Type ④ News Digest</span>
+      <span>Topic: Big Tech Leadership · AI Policy</span>
+      <span>~119 words</span>
+      <span>Hot: 2 items</span>
+      <span>2026-11-16 17:30</span>
+    </div>
+    <h1>Monday Brief: NVIDIA Comeback Talk, White House Reporting Relief, and a Microsoft Research Exit</h1>
+  </header>
+
+  <div class="controls" role="group" aria-label="Reading view toggles">
+    <button id="btnTrans" type="button" aria-pressed="false">Show Translation</button>
+    <button id="btnVocab" type="button" aria-pressed="false">Show Vocabulary</button>
+    <button id="btnSelf" type="button" aria-pressed="false">Show All</button>
+  </div>
+
+  <div class="label"><span>English Text</span><span class="rule"></span></div>
+  <section class="bilingual no-trans" id="bilingual">
+    <div class="en-col">
+      <p>Three tech and policy developments were reported November 14–16.</p>
+      <p>Days after Jensen Huang resigned as NVIDIA CEO on November 12, the FT reported he was weighing a return with confidants. Allies lobby the board; a petition passed 160,000 signatures, and investors Altimeter and Atreides urged keeping options open. Colette Kress is interim CEO; analysts are skeptical, and NVIDIA reports earnings November 17.</p>
+      <p>A White House AI task force urged agencies to limit liability for 12 months when firms report cyber incidents in good faith, to reduce a chilling effect. Separately, 14-year Microsoft researcher John Langford, AI Frontiers co-founder, left, saying his cost-saving work had no clear product path.</p>
+    </div>
+    <div class="zh-col">
+      <div class="col-title">中文译文</div>
+      <p>11 月 14–16 日有三项科技与政策动态被报道。</p>
+      <p>11 月 12 日黄仁勋辞去英伟达 CEO 后数日，《金融时报》报道称他正与亲信权衡回归一事。盟友游说董事会；一份请愿已达 16 万签名，投资者 Altimeter 与 Atreides 敦促保留所有选项。Colette Kress 任临时 CEO；分析师态度审慎，英伟达将于 11 月 17 日公布财报。</p>
+      <p>白宫 AI 工作组建议，企业善意上报网络安全事件时，机构应在 12 个月内限制其责任，以减轻对信息共享的寒蝉效应。另据报道，在微软任职 14 年的研究员、AI Frontiers 联合创始人 John Langford 已离职，称其节约成本的研究看不到明确产品落地路径。</p>
+    </div>
+  </section>
+
+  <div class="vocab-block no-vocab" id="vocabBlock">
+    <div class="label"><span>Key Vocabulary &amp; Phrases</span><span class="rule"></span></div>
+    <section class="vocab">
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">resign</span><span class="v-pos">v.</span></div>
+        <div class="v-mean">辞职；辞去职务</div>
+        <div class="v-use">resign as CEO 辞去首席执行官；名词形式为 resignation。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">confidant</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">亲信；可私下商议的密友</div>
+        <div class="v-use">He discussed the plan with close confidants. 他与亲信讨论了该计划。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">lobby</span><span class="v-pos">v.</span></div>
+        <div class="v-mean">游说；向董事会或决策者争取支持</div>
+        <div class="v-use">Allies lobbied the board for his return. 盟友游说董事会支持他回归。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">interim CEO</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">临时首席执行官；过渡期负责人</div>
+        <div class="v-use">interim 表示“临时的、过渡的”，区别于 permanent（永久的）。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">liability relief</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">责任减免；监管或法律责任上的宽免</div>
+        <div class="v-use">relief 此处指“减轻、宽免”，不是“救援”。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">good faith</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">善意；真诚且无隐瞒的意图</div>
+        <div class="v-use">report in good faith 出于善意上报；反义可指恶意隐瞒。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">chilling effect</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">寒蝉效应；因担心受罚而不敢主动上报或发声</div>
+        <div class="v-use">The rule could have a chilling effect on information sharing. 该规则可能抑制信息共享。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">path to product</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">从研究到落地产品的路径</div>
+        <div class="v-use">a clear path to product 明确的产品落地路径；常见于研发与产品化讨论。</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="label"><span>Hot Topics</span><span class="rule"></span></div>
+  <section class="hot-topics">
+
+    <article class="hot-item">
+      <h3>Huang Weighs NVIDIA CEO Comeback as Allies Lobby the Board and a Petition Passes 160,000 Signatures</h3>
+      <p class="hot-body">On November 16, 2026, the Financial Times reported that Jensen Huang, who resigned as NVIDIA president, CEO and board member on November 12, was discussing a possible return with confidants. Allies are assembling a lobbying effort directed at the board; a public petition has drawn more than 160,000 signatures, and investors including Altimeter Capital and Atreides Management urged the board to keep all leadership options open. Colette Kress serves as interim CEO while the board searches for a permanent successor; some analysts remain skeptical, and NVIDIA is scheduled to report third-quarter fiscal 2027 earnings on November 17.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          &ldquo;Everyone that matters in tech outside the frontier labs loves Jensen.&rdquo;
+          <span class="hot-tag">Ally to the FT · supportive</span>
+        </li>
+        <li class="hot-quote">
+          Altimeter Capital&rsquo;s Brad Gerstner and Atreides Management&rsquo;s Gavin Baker urged the board to keep &ldquo;all options on the table, including the potential return of Jensen Huang.&rdquo;
+          <span class="hot-tag">Investor statement · supportive</span>
+        </li>
+        <li class="hot-quote">
+          &ldquo;We see no chance Jensen comes back to NVIDIA as CEO.&rdquo;
+          <span class="hot-tag">Analyst Dan Ives, relayed by Newsweek · skeptical</span>
+        </li>
+        <li class="hot-quote">
+          The petition has attracted more than 160,000 signatures, with Elon Musk and Epic Games CEO Tim Sweeney among the signers, according to CNBC.
+          <span class="hot-tag">Public campaign record · supportive</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：黄仁勋 11 月 12 日辞任，董事会仍在遴选永久继任者，Kress 任临时 CEO；回归传闻尚未得到董事会确认，11 月 17 日财报是下一观察节点。</p>
+    </article>
+
+    <article class="hot-item">
+      <h3>White House AI Task Force Urges 12 Months of Liability Relief for Good-Faith Incident Reporting</h3>
+      <p class="hot-body">On November 14, 2026, Bloomberg and Cybersecurity Dive reported that a White House AI task force had urged federal agencies to implement limitations on regulatory liability for good-faith voluntary reporting of cybersecurity vulnerabilities and incidents for at least the next 12 months, with relief extendable after review. The task force said the changed cyber risk environment may have made prior enforcement standards outdated, and that its goal was to remove requirements that create a chilling effect on reporting and information sharing. National Cyber Director Sean Cairncross and the Pentagon&rsquo;s top research official, Emil Michael, discussed a voluntary process under which companies would report AI-related incidents for government analysis and private-sector information sharing.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          &ldquo;The cybersecurity risk environment has changed and organizations that only a short time ago had reasonable protections in place are now more vulnerable.&rdquo;
+          <span class="hot-tag">Task force statement · supportive of relief</span>
+        </li>
+        <li class="hot-quote">
+          Prior standards for taking regulatory action against organizations in response to cyber incidents &ldquo;may be outdated&rdquo;; the goal is to ease requirements with a &ldquo;chilling effect on reporting and information sharing.&rdquo;
+          <span class="hot-tag">Task force statement · supportive</span>
+        </li>
+        <li class="hot-quote">
+          The task force discussed setting up a process for companies to voluntarily report AI-related incidents, under which the government would analyze reports and share information with the private sector.
+          <span class="hot-tag">Policy process description · factual</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：该建议面向联邦机构，尚未成为强制法规；目的是鼓励企业主动上报漏洞与安全事件，政府再汇总分析并与私营部门共享信息。</p>
+    </article>
+
+  </section>
+
+  <footer>Daily English · Type ④ news digest + 2 verified hot topics; Translation and Vocabulary hidden by default. Facts summarized from the Financial Times as relayed by TweakTown and IBTimes UK, CNBC petition report, Newsweek analyst comment, Bloomberg and Cybersecurity Dive via AI Brief, and Windows Latest on John Langford, Nov 12–16, 2026.</footer>
+</div>
+
+<script>
+(function(){
+  var bilingual = document.getElementById('bilingual');
+  var vocabBlock = document.getElementById('vocabBlock');
+  var btnTrans = document.getElementById('btnTrans');
+  var btnVocab = document.getElementById('btnVocab');
+  var btnSelf = document.getElementById('btnSelf');
+  var state = { trans: false, vocab: false };
+
+  function render(){
+    bilingual.classList.toggle('no-trans', !state.trans);
+    vocabBlock.classList.toggle('no-vocab', !state.vocab);
+    btnTrans.setAttribute('aria-pressed', String(state.trans));
+    btnTrans.textContent = state.trans ? 'Hide Translation' : 'Show Translation';
+    btnVocab.setAttribute('aria-pressed', String(state.vocab));
+    btnVocab.textContent = state.vocab ? 'Hide Vocabulary' : 'Show Vocabulary';
+    var allShown = state.trans && state.vocab;
+    btnSelf.setAttribute('aria-pressed', String(allShown));
+    btnSelf.textContent = allShown ? 'English Only' : 'Show All';
+  }
+  btnTrans.addEventListener('click', function(){ state.trans = !state.trans; render(); });
+  btnVocab.addEventListener('click', function(){ state.vocab = !state.vocab; render(); });
+  btnSelf.addEventListener('click', function(){
+    if(state.trans && state.vocab){ state.trans = false; state.vocab = false; }
+    else { state.trans = true; state.vocab = true; }
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

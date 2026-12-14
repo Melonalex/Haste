@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily English reader: simple main article plus international hot topics.">
+<title>A Walk to Clear the Head — Daily English</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3Crect x='13' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6f3ec; --card:#fffdf9; --trans:#edf1ea;
+    --ink:#22271f; --muted:#667063; --line:#d9d3c2;
+    --accent:#356b5a; --accent-soft:#e2ece6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; padding:24px 16px 56px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{padding:18px 4px 18px;border-bottom:1px solid var(--line)}
+  .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
+  .meta span::before{content:"·";margin-right:8px;color:var(--line)}
+  .meta span:first-child::before{content:"";margin:0}
+  h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:26px;line-height:1.35;max-width:24em}
+  @media(min-width:768px){h1{font-size:32px}}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 4px 4px}
+  .controls button{
+    min-height:44px;padding:9px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--accent);background:var(--card);color:var(--accent);
+    font-size:13.5px;font-weight:600;font-family:inherit;
+  }
+  .controls button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--accent);margin:26px 4px 12px}
+  .label .rule{flex:1;height:1px;background:var(--line)}
+
+  .bilingual{display:grid;gap:16px}
+  @media(min-width:860px){
+    .bilingual{grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+    .bilingual.no-trans{grid-template-columns:1fr}
+  }
+  .en-col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .zh-col{background:var(--trans);border-radius:10px;padding:18px 20px}
+  .bilingual.no-trans .zh-col{display:none}
+  .en-col p{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.85;margin-bottom:14px}
+  .en-col p:last-child{margin-bottom:0}
+  .zh-col p{font-size:15px;color:#33382f;margin-bottom:14px}
+  .zh-col p:last-child{margin-bottom:0}
+  .col-title{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+
+  .vocab-block.no-vocab{display:none}
+  .vocab{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.vocab{grid-template-columns:1fr 1fr}}
+  .v-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .v-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .v-word{font-weight:700;font-size:15.5px}
+  .v-pos{font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px}
+  .v-mean{font-size:14px;margin-top:4px}
+  .v-use{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .hot-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .hot-item h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.4;margin-bottom:8px}
+  .hot-body{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.85;margin-bottom:10px}
+  .hot-quotes{list-style:none;display:grid;gap:10px}
+  .hot-quote{background:var(--trans);border-radius:8px;padding:10px 12px;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75}
+  .hot-tag{display:inline-block;font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px;margin-top:6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .hot-note{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="meta">
+      <span>Main: Type ② Daily Simple English</span>
+      <span>Topic: Everyday Life</span>
+      <span>~95 words</span>
+      <span>Hot: 2 items</span>
+      <span>2026-11-10 17:30</span>
+    </div>
+    <h1>A Walk to Clear the Head</h1>
+  </header>
+
+  <div class="controls" role="group" aria-label="Reading view toggles">
+    <button id="btnTrans" type="button" aria-pressed="false">Show Translation</button>
+    <button id="btnVocab" type="button" aria-pressed="false">Show Vocabulary</button>
+    <button id="btnSelf" type="button" aria-pressed="false">Show All</button>
+  </div>
+
+  <div class="label"><span>English Text</span><span class="rule"></span></div>
+  <section class="bilingual no-trans" id="bilingual">
+    <div class="en-col">
+      <p>Some days, the best way to finish work is to step away from the screen. After dinner, I put on my shoes and take a slow walk around the block. The air feels cooler than the office, and small details I usually miss begin to look clear: warm window light, a dog trotting past, someone laughing on the phone.</p>
+      <p>I do not play music on those walks. The quiet gives my mind space to untangle problems that looked impossible an hour earlier. By the time I return, decisions feel simpler, and my shoulders are looser. A short walk will not solve everything, but it often changes the way I see the next problem.</p>
+    </div>
+    <div class="zh-col">
+      <div class="col-title">中文译文</div>
+      <p>有些日子，完成工作最好的方式就是先离开屏幕。晚饭后，我穿上鞋，绕着街区慢慢走一圈。空气比办公室里凉快，平时忽略的细节也变得清晰：温暖的窗光、小跑经过的狗、正在打电话说笑的人。</p>
+      <p>散步时我不放音乐。这份安静给大脑留出空间，去理清一小时前看似无解的问题。等回到家，决定变得更简单，肩膀也放松了。短散步不能解决一切，但它往往能改变我看待下一个问题的方式。</p>
+    </div>
+  </section>
+
+  <div class="vocab-block no-vocab" id="vocabBlock">
+    <div class="label"><span>Key Vocabulary &amp; Phrases</span><span class="rule"></span></div>
+    <section class="vocab">
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">step away from</span><span class="v-pos">phrase</span></div>
+        <div class="v-mean">离开；抽身离开（某处/某件事）</div>
+        <div class="v-use">step away from the screen / from the table</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">take a walk</span><span class="v-pos">phrase</span></div>
+        <div class="v-mean">散步；也可说 go for a walk</div>
+        <div class="v-use">take a slow walk around the block 绕街区慢走一圈</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">trotting</span><span class="v-pos">v-ing</span></div>
+        <div class="v-mean">小跑；快步跑动（动词 trot）</div>
+        <div class="v-use">a dog trotting past 一只小跑经过的狗</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">untangle</span><span class="v-pos">v.</span></div>
+        <div class="v-mean">理清；解开（纠缠的线索/难题）</div>
+        <div class="v-use">untangle a problem / untangle the mess</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">loose</span><span class="v-pos">adj.</span></div>
+        <div class="v-mean">放松的；不紧绷的；此处比较级 looser 更放松</div>
+        <div class="v-use">relaxed muscles; one's shoulders feel loose</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">by the time</span><span class="v-pos">conj.</span></div>
+        <div class="v-mean">等到……的时候；后接一般过去时，主句常用完成时</div>
+        <div class="v-use">By the time I return, it feels simpler.</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">compromise</span><span class="v-pos">v. / n.</span></div>
+        <div class="v-mean">解决（热点常用）；本义也指妥协、损害（机密）</div>
+        <div class="v-use">solve a problem; secrets were compromised 机密受损</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="label"><span>Hot Topics</span><span class="rule"></span></div>
+  <section class="hot-topics">
+
+    <article class="hot-item">
+      <h3>Nvidia Board Opens Independent Investigation Into CEO Security Review</h3>
+      <p class="hot-body">On November 8, 2026, Nvidia's board said it was initiating an independent investigation after recent reporting that founder and CEO Jensen Huang had been the target of a foreign intelligence effort. A committee of independent directors, supported by outside independent counsel, will oversee the review; the company said it had no reason to believe national security or Nvidia secrets were compromised. Financial media reported that the episode added to investor questions around leadership continuity, and that Huang holds a minority stake with no dual-class share structure.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          “The NVIDIA Board is initiating an independent investigation in light of recent reporting that founder and CEO Jensen Huang has been the target of a foreign intelligence effort.”
+          <span class="hot-tag">Official statement · NVIDIA Board, Nov 8</span>
+        </li>
+        <li class="hot-quote">
+          “While the Board has no reason to believe that either national security or NVIDIA secrets were compromised…”
+          <span class="hot-tag">Official statement · NVIDIA Newsroom</span>
+        </li>
+        <li class="hot-quote">
+          Analysts point to founder control limits: a roughly 3.58% stake and the absence of dual-class voting make leadership continuity a key market question while the review proceeds.
+          <span class="hot-tag">Analysis · governance and market take</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：英伟达董事会 11 月 8 日宣布由独立董事委员会会同外部律师启动独立调查；官方称暂无理由认为国家安全或公司机密受损，调查期间黄仁勋继续任职。市场关注其持股结构与管理层连续性。</p>
+    </article>
+
+    <article class="hot-item">
+      <h3>Huawei Teases MateBook Fold S Foldable PC; Pre-Orders Start Nov 14</h3>
+      <p class="hot-body">On November 10, Huawei promoted the MateBook Fold S, a compact foldable laptop said to open to a 14.7-inch display, with a small rear Live display for notifications. Public reports say the device reaches Huawei stores on November 14, and pre-orders open at 10:08 the same day; the reported platform includes HarmonyOS, while final pricing and full specifications remain unannounced.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          “Pre-orders will begin on November 14 at 10:08 AM.”
+          <span class="hot-tag">Company schedule · Huawei campaign, as reported</span>
+        </li>
+        <li class="hot-quote">
+          Reviewers are likely to focus on hinge durability, unfolded weight, display size versus portability, and app compatibility with the foldable form factor.
+          <span class="hot-tag">Analysis · foldable PC market take</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：华为 11 月 10 日预热 MateBook Fold S 折叠电脑，传闻展开 14.7 英寸、背部带 Live 小方屏；11 月 14 日进店并于 10:08 开启预售，价格与完整配置待发布。</p>
+    </article>
+
+  </section>
+
+  <footer>Daily English · Type ② main article + 2 verified hot topics; Translation and Vocabulary hidden by default. Sources summarized from NVIDIA Newsroom, Huawei-related coverage and financial press, Nov 8–10, 2026.</footer>
+</div>
+
+<script>
+(function(){
+  var bilingual = document.getElementById('bilingual');
+  var vocabBlock = document.getElementById('vocabBlock');
+  var btnTrans = document.getElementById('btnTrans');
+  var btnVocab = document.getElementById('btnVocab');
+  var btnSelf = document.getElementById('btnSelf');
+  var state = { trans: false, vocab: false };
+
+  function render(){
+    bilingual.classList.toggle('no-trans', !state.trans);
+    vocabBlock.classList.toggle('no-vocab', !state.vocab);
+    btnTrans.setAttribute('aria-pressed', String(state.trans));
+    btnTrans.textContent = state.trans ? 'Hide Translation' : 'Show Translation';
+    btnVocab.setAttribute('aria-pressed', String(state.vocab));
+    btnVocab.textContent = state.vocab ? 'Hide Vocabulary' : 'Show Vocabulary';
+    var allShown = state.trans && state.vocab;
+    btnSelf.setAttribute('aria-pressed', String(allShown));
+    btnSelf.textContent = allShown ? 'English Only' : 'Show All';
+  }
+  btnTrans.addEventListener('click', function(){ state.trans = !state.trans; render(); });
+  btnVocab.addEventListener('click', function(){ state.vocab = !state.vocab; render(); });
+  btnSelf.addEventListener('click', function(){
+    if(state.trans && state.vocab){ state.trans = false; state.vocab = false; }
+    else { state.trans = true; state.vocab = true; }
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

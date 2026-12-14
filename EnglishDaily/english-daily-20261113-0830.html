@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily English reader: tech main article plus international hot topics.">
+<title>Why Developers Still Review AI-Written Code — Daily English</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3Crect x='13' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6f3ec; --card:#fffdf9; --trans:#edf1ea;
+    --ink:#22271f; --muted:#667063; --line:#d9d3c2;
+    --accent:#356b5a; --accent-soft:#e2ece6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; padding:24px 16px 56px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{padding:18px 4px 18px;border-bottom:1px solid var(--line)}
+  .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
+  .meta span::before{content:"·";margin-right:8px;color:var(--line)}
+  .meta span:first-child::before{content:"";margin:0}
+  h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:26px;line-height:1.35;max-width:24em}
+  @media(min-width:768px){h1{font-size:32px}}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 4px 4px}
+  .controls button{
+    min-height:44px;padding:9px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--accent);background:var(--card);color:var(--accent);
+    font-size:13.5px;font-weight:600;font-family:inherit;
+  }
+  .controls button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--accent);margin:26px 4px 12px}
+  .label .rule{flex:1;height:1px;background:var(--line)}
+
+  .bilingual{display:grid;gap:16px}
+  @media(min-width:860px){
+    .bilingual{grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+    .bilingual.no-trans{grid-template-columns:1fr}
+  }
+  .en-col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .zh-col{background:var(--trans);border-radius:10px;padding:18px 20px}
+  .bilingual.no-trans .zh-col{display:none}
+  .en-col p{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.85;margin-bottom:14px}
+  .en-col p:last-child{margin-bottom:0}
+  .zh-col p{font-size:15px;color:#33382f;margin-bottom:14px}
+  .zh-col p:last-child{margin-bottom:0}
+  .col-title{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+
+  .vocab-block.no-vocab{display:none}
+  .vocab{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.vocab{grid-template-columns:1fr 1fr}}
+  .v-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .v-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .v-word{font-weight:700;font-size:15.5px}
+  .v-pos{font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px}
+  .v-mean{font-size:14px;margin-top:4px}
+  .v-use{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .hot-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .hot-item h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.4;margin-bottom:8px}
+  .hot-body{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.85;margin-bottom:10px}
+  .hot-quotes{list-style:none;display:grid;gap:10px}
+  .hot-quote{background:var(--trans);border-radius:8px;padding:10px 12px;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75}
+  .hot-tag{display:inline-block;font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px;margin-top:6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .hot-note{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="meta">
+      <span>Main: Type ③ Tech / CS</span>
+      <span>Topic: AI-Assisted Coding · Developer Review</span>
+      <span>~116 words</span>
+      <span>Hot: 2 items</span>
+      <span>2026-11-13 08:30</span>
+    </div>
+    <h1>Why Developers Still Review AI-Written Code</h1>
+  </header>
+
+  <div class="controls" role="group" aria-label="Reading view toggles">
+    <button id="btnTrans" type="button" aria-pressed="false">Show Translation</button>
+    <button id="btnVocab" type="button" aria-pressed="false">Show Vocabulary</button>
+    <button id="btnSelf" type="button" aria-pressed="false">Show All</button>
+  </div>
+
+  <div class="label"><span>English Text</span><span class="rule"></span></div>
+  <section class="bilingual no-trans" id="bilingual">
+    <div class="en-col">
+      <p>AI coding assistants can now fill in functions, write tests, and draft boilerplate at speed. They help junior developers move faster and reduce repetitive work, but the output still needs a human review.</p>
+      <p>A model may choose a library that the team does not maintain, miss edge cases, or introduce a subtle bug that passes local tests. Reviewers check whether the code fits the project&rsquo;s conventions, handles errors correctly, and avoids unnecessary complexity. They also confirm that access rules, data privacy, and performance requirements are respected.</p>
+      <p>AI remains a useful tool, not a substitute for judgment. The engineer who ships the code remains responsible for what reaches production.</p>
+    </div>
+    <div class="zh-col">
+      <div class="col-title">中文译文</div>
+      <p>如今的 AI 编程助手可以快速补全函数、编写测试、起草样板代码。它们能帮助初级开发者加快进度、减少重复劳动，但产出的代码仍然需要人工评审。</p>
+      <p>模型可能选用团队并不维护的库，漏掉边缘情况，或者引入一个能通过本地测试的隐蔽缺陷。评审者会检查代码是否符合项目规范、是否正确处理错误、是否避免了不必要的复杂度。他们还会确认访问权限规则、数据隐私和性能要求都得到遵守。</p>
+      <p>AI 始终是有用的工具，而不是判断力的替代品。把代码发布上线的工程师，仍要对进入生产环境的内容负责。</p>
+    </div>
+  </section>
+
+  <div class="vocab-block no-vocab" id="vocabBlock">
+    <div class="label"><span>Key Vocabulary &amp; Phrases</span><span class="rule"></span></div>
+    <section class="vocab">
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">boilerplate</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">样板代码；模板化的重复部分</div>
+        <div class="v-use">draft boilerplate 起草样板代码；boilerplate code 模板代码</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">edge case</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">边缘情况；极端案例</div>
+        <div class="v-use">miss edge cases 漏掉边界/极端情况</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">convention</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">规范；约定；惯例</div>
+        <div class="v-use">code conventions 代码规范；follow team conventions 遵循团队约定</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">subtle bug</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">隐蔽的缺陷；不易察觉的漏洞</div>
+        <div class="v-use">a subtle bug that passes local tests 一个能通过本地测试的隐蔽 bug</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">maintain</span><span class="v-pos">v.</span></div>
+        <div class="v-mean">维护；长期支持（软件/系统）</div>
+        <div class="v-use">a library the team does not maintain 团队不维护的库</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">unnecessary complexity</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">不必要的复杂度</div>
+        <div class="v-use">avoid unnecessary complexity 避免过度设计</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">substitute</span><span class="v-pos">n. / v.</span></div>
+        <div class="v-mean">替代者；取代</div>
+        <div class="v-use">a substitute for judgment 判断力的替代品；substitute A for B 用 A 替代 B</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">be responsible for</span><span class="v-pos">phrase</span></div>
+        <div class="v-mean">对……负责</div>
+        <div class="v-use">remain responsible for production code 对上线代码负责</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="label"><span>Hot Topics</span><span class="rule"></span></div>
+  <section class="hot-topics">
+
+    <article class="hot-item">
+      <h3>NVIDIA Announces CEO Transition: Huang Resigns, Kress Named Interim CEO</h3>
+      <p class="hot-body">On November 12, 2026, NVIDIA&rsquo;s board announced that Jensen Huang had resigned as President, Chief Executive Officer, and a member of the Board, effective immediately. Executive Vice President and CFO Colette Kress was appointed Interim CEO while continuing as CFO until a permanent successor is named; the board will consider internal and external candidates. Harvey C. Jones was appointed the company&rsquo;s first-ever Chair of the Board. Third-quarter fiscal 2027 results remain scheduled for Tuesday, November 17.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          &ldquo;Colette has helped lead NVIDIA through a period of extraordinary growth and has a deep understanding of our business, customers, operations and financial position&hellip; The Board has full confidence in Colette and the leadership team, and we expect the company&rsquo;s operations, customer commitments and product roadmap to continue without interruption.&rdquo;
+          <span class="hot-tag">Board chair statement · supportive</span>
+        </li>
+        <li class="hot-quote">
+          &ldquo;We will continue advancing the work that has made NVIDIA a leader in accelerated computing and AI, and execute on the opportunities ahead. Our focus remains on serving our customers, partners, developers and shareholders.&rdquo;
+          <span class="hot-tag">Interim CEO statement · committed</span>
+        </li>
+        <li class="hot-quote">
+          NVIDIA shares dropped about 10% at the opening bell on Thursday morning and were roughly 18% lower than five days earlier, as markets weighed the leadership change; public speculation over a successor included internal and external names.
+          <span class="hot-tag">Market report · neutral observation</span>
+        </li>
+        <li class="hot-quote">
+          Public figures weighed in online: one former-head-of-state post wrote &ldquo;A Legend replaces a Legend!&rdquo; and suggested former Apple CEO Tim Cook should replace Huang; another tech entrepreneur said hiring Huang would be an &ldquo;honor.&rdquo;
+          <span class="hot-tag">Public-figure opinion · comment</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：英伟达官宣创始人黄仁勋即刻卸任总裁、CEO 与董事；CFO Colette Kress 临时兼任 CEO，董事会将从内外部遴选继任者，Harvey C. Jones 出任首任董事长。本条仅转述公司公告与公开报道，不展开未获官方确认的私人事项。</p>
+    </article>
+
+    <article class="hot-item">
+      <h3>US Envoys Meet Zelensky in Dublin After Moscow Talks; European Negotiators May Join Next Round</h3>
+      <p class="hot-body">On November 12, 2026, US envoys Steve Witkoff and Jared Kushner met Ukrainian President Volodymyr Zelensky in Dublin, Ireland, after their talks with Russian President Vladimir Putin in Moscow. A BBC relay reported Witkoff saying that Putin has agreed European negotiators may join the next round of Ukraine talks. Zelensky said Europe should decide its negotiating representative within November. The meeting followed the US-mediated trilateral talks in Abu Dhabi and an agreed-in-principle large-scale prisoner exchange, with details still being finalized.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          Mr. Witkoff said President Putin has agreed that European negotiators will join the next round of Ukraine talks.
+          <span class="hot-tag">US envoy statement · BBC relay · reported</span>
+        </li>
+        <li class="hot-quote">
+          &ldquo;I think Europe needs to decide within November who represents Europe in the talks; it should not be later, so the representative can carry the mandate of the whole continent.&rdquo;
+          <span class="hot-tag">President statement · time-bound demand</span>
+        </li>
+        <li class="hot-quote">
+          The sides have agreed &ldquo;in principle&rdquo; on a new large-scale prisoner exchange, with details to be announced soon; the Dublin meeting covered the Abu Dhabi outcomes and the Moscow discussion.
+          <span class="hot-tag">Diplomatic readout · neutral</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：美特使在莫斯科会谈后转赴都柏林会见泽连斯基；俄方同意下一轮谈判纳入欧洲谈判方，欧洲代表人选与授权仍待确定。本条中立转述公开报道，不代表立场。</p>
+    </article>
+
+  </section>
+
+  <footer>Daily English · Type ③ tech / CS main article + 2 verified hot topics; Translation and Vocabulary hidden by default. Facts summarized from NVIDIA official release, Forbes/Market reports, BBC relay and Xinhua, Nov 12–13, 2026.</footer>
+</div>
+
+<script>
+(function(){
+  var bilingual = document.getElementById('bilingual');
+  var vocabBlock = document.getElementById('vocabBlock');
+  var btnTrans = document.getElementById('btnTrans');
+  var btnVocab = document.getElementById('btnVocab');
+  var btnSelf = document.getElementById('btnSelf');
+  var state = { trans: false, vocab: false };
+
+  function render(){
+    bilingual.classList.toggle('no-trans', !state.trans);
+    vocabBlock.classList.toggle('no-vocab', !state.vocab);
+    btnTrans.setAttribute('aria-pressed', String(state.trans));
+    btnTrans.textContent = state.trans ? 'Hide Translation' : 'Show Translation';
+    btnVocab.setAttribute('aria-pressed', String(state.vocab));
+    btnVocab.textContent = state.vocab ? 'Hide Vocabulary' : 'Show Vocabulary';
+    var allShown = state.trans && state.vocab;
+    btnSelf.setAttribute('aria-pressed', String(allShown));
+    btnSelf.textContent = allShown ? 'English Only' : 'Show All';
+  }
+  btnTrans.addEventListener('click', function(){ state.trans = !state.trans; render(); });
+  btnVocab.addEventListener('click', function(){ state.vocab = !state.vocab; render(); });
+  btnSelf.addEventListener('click', function(){
+    if(state.trans && state.vocab){ state.trans = false; state.vocab = false; }
+    else { state.trans = true; state.vocab = true; }
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

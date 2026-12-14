@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily English reader: technology main article plus international hot topics.">
+<title>What an Inference Engine Does Behind the Chat Box — Daily English</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3Crect x='13' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6f3ec; --card:#fffdf9; --trans:#edf1ea;
+    --ink:#22271f; --muted:#667063; --line:#d9d3c2;
+    --accent:#356b5a; --accent-soft:#e2ece6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; padding:24px 16px 56px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{padding:18px 4px 18px;border-bottom:1px solid var(--line)}
+  .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
+  .meta span::before{content:"·";margin-right:8px;color:var(--line)}
+  .meta span:first-child::before{content:"";margin:0}
+  h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:26px;line-height:1.35;max-width:24em}
+  @media(min-width:768px){h1{font-size:32px}}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 4px 4px}
+  .controls button{
+    min-height:44px;padding:9px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--accent);background:var(--card);color:var(--accent);
+    font-size:13.5px;font-weight:600;font-family:inherit;
+  }
+  .controls button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--accent);margin:26px 4px 12px}
+  .label .rule{flex:1;height:1px;background:var(--line)}
+
+  .bilingual{display:grid;gap:16px}
+  @media(min-width:860px){
+    .bilingual{grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+    .bilingual.no-trans{grid-template-columns:1fr}
+  }
+  .en-col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .zh-col{background:var(--trans);border-radius:10px;padding:18px 20px}
+  .bilingual.no-trans .zh-col{display:none}
+  .en-col p{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.85;margin-bottom:14px}
+  .en-col p:last-child{margin-bottom:0}
+  .zh-col p{font-size:15px;color:#33382f;margin-bottom:14px}
+  .zh-col p:last-child{margin-bottom:0}
+  .col-title{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+
+  .vocab-block.no-vocab{display:none}
+  .vocab{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.vocab{grid-template-columns:1fr 1fr}}
+  .v-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .v-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .v-word{font-weight:700;font-size:15.5px}
+  .v-pos{font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px}
+  .v-mean{font-size:14px;margin-top:4px}
+  .v-use{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .hot-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .hot-item h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.4;margin-bottom:8px}
+  .hot-body{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.85;margin-bottom:10px}
+  .hot-quotes{list-style:none;display:grid;gap:10px}
+  .hot-quote{background:var(--trans);border-radius:8px;padding:10px 12px;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75}
+  .hot-tag{display:inline-block;font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px;margin-top:6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .hot-note{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="meta">
+      <span>Main: Type ③ Tech / CS</span>
+      <span>Topic: AI Serving · Developer Tooling</span>
+      <span>~129 words</span>
+      <span>Hot: 2 items</span>
+      <span>2026-11-16 08:30</span>
+    </div>
+    <h1>What an Inference Engine Does Behind the Chat Box</h1>
+  </header>
+
+  <div class="controls" role="group" aria-label="Reading view toggles">
+    <button id="btnTrans" type="button" aria-pressed="false">Show Translation</button>
+    <button id="btnVocab" type="button" aria-pressed="false">Show Vocabulary</button>
+    <button id="btnSelf" type="button" aria-pressed="false">Show All</button>
+  </div>
+
+  <div class="label"><span>English Text</span><span class="rule"></span></div>
+  <section class="bilingual no-trans" id="bilingual">
+    <div class="en-col">
+      <p>When you send a message to an AI assistant, the model itself is only part of the system. An inference engine sits between the request and the model weights, scheduling batches, caching prompts, and assigning work to GPUs.</p>
+      <p>Modern serving splits work into two phases. Prefill processes the input prompt and builds attention states; decode generates output tokens one by one. The engine reuses key-value caches, groups concurrent requests into batches, and moves work between accelerators to keep latency low.</p>
+      <p>These choices affect more than speed. A good engine raises GPU utilization, cuts cloud cost, and keeps first-token latency predictable. Understanding this layer helps developers judge whether a deployment is efficient rather than merely functional.</p>
+    </div>
+    <div class="zh-col">
+      <div class="col-title">中文译文</div>
+      <p>当你向 AI 助手发送一条消息时，模型本身只是系统的一部分。推理引擎位于用户请求与模型权重之间，负责调度批次、缓存提示词，并把任务分配给 GPU。</p>
+      <p>现代服务流程把工作拆成两个阶段。预填充阶段处理输入提示词并构建注意力状态；解码阶段逐个生成输出 token。引擎复用键值缓存，把并发请求组合成批次，并在加速器之间调度任务，以保持较低延迟。</p>
+      <p>这些选择影响的不只是速度。优秀的引擎能提高 GPU 利用率、降低云成本，并让首 token 延迟保持稳定。理解这一层，开发者才能判断一次部署究竟是高效，还是仅仅能跑通而已。</p>
+    </div>
+  </section>
+
+  <div class="vocab-block no-vocab" id="vocabBlock">
+    <div class="label"><span>Key Vocabulary &amp; Phrases</span><span class="rule"></span></div>
+    <section class="vocab">
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">inference engine</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">推理引擎；负责运行模型并响应请求的软件层</div>
+        <div class="v-use">an inference engine schedules requests and manages accelerators. 推理引擎调度请求并管理加速器。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">model weights</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">模型权重；训练后保存的参数数值</div>
+        <div class="v-use">The engine loads the model weights onto GPUs. 引擎把模型权重加载到 GPU 上。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">schedule batches</span><span class="v-pos">v. phrase</span></div>
+        <div class="v-mean">调度批次；把多个请求分组安排执行</div>
+        <div class="v-use">Batching improves throughput but may affect individual latency. 批处理提高吞吐量，但可能影响单请求延迟。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">key-value cache</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">键值缓存（KVCache）；复用注意力计算结果以减少重复运算</div>
+        <div class="v-use">The cache stores attention states for active prompts. 缓存保存活跃提示词的注意力状态。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">prefill / decode</span><span class="v-pos">n. phrases</span></div>
+        <div class="v-mean">预填充阶段 / 解码阶段；前者处理输入，后者逐词生成输出</div>
+        <div class="v-use">Prefill is compute-heavy; decode is often memory-bound. 预填充偏计算密集，解码常受显存带宽限制。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">GPU utilization</span><span class="v-pos">n. phrase</span></div>
+        <div class="v-mean">GPU 利用率；加速器实际参与计算的比例</div>
+        <div class="v-use">Higher utilization lowers the cost per request. 利用率越高，单请求成本越低。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">latency</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">延迟；从发出请求到收到响应所需的时间</div>
+        <div class="v-use">First-token latency measures how soon the reply begins. 首 token 延迟衡量回复开始的快慢。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">deployment</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">部署；把模型或服务上线运行的方式</div>
+        <div class="v-use">A deployment should be efficient, not merely functional. 部署应当高效，而不只是能运行。</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="label"><span>Hot Topics</span><span class="rule"></span></div>
+  <section class="hot-topics">
+
+    <article class="hot-item">
+      <h3>49th ASEAN Summit Opens in Manila; Digital Economy Agreement Handed Over</h3>
+      <p class="hot-body">On November 15, 2026, the 49th ASEAN Summit and Related Summits opened in Manila, the Philippines, and are set to run through November 17. Leaders are discussing energy security, food security and economic cooperation. Philippine President Ferdinand R. Marcos Jr., chair of ASEAN 2026, handed over the ASEAN Digital Economy Framework Agreement (DEFA), signed Saturday by member ministers, to ASEAN Secretary-General Kao Kim Hourn. An updated ASEAN emblem was unveiled after Timor-Leste joined the bloc; DEFA is expected to enter into force in early 2027.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          &ldquo;ASEAN should partner up with the world to craft a coherent and organized response to global challenges.&rdquo;
+          <span class="hot-tag">Chair opening statement · supportive</span>
+        </li>
+        <li class="hot-quote">
+          DEFA marks a major milestone in ASEAN&rsquo;s digital transformation toward an open, secure, interoperable, competitive and inclusive regional digital economy.
+          <span class="hot-tag">ASEAN Secretariat statement · supportive</span>
+        </li>
+        <li class="hot-quote">
+          Canadian Prime Minister Mark Carney and Brazilian President Luiz Inácio Lula da Silva attended the opening ceremony as guests of the Chair.
+          <span class="hot-tag">Summit record · factual</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：第 49 届东盟峰会 11 月 15–17 日在马尼拉举行；数字经济框架协议（DEFA）已签署并移交秘书处，预计 2027 年初生效；东帝汶已加入东盟。</p>
+    </article>
+
+    <article class="hot-item">
+      <h3>Italy Fines Meta €805 Million Over Facebook Gallery Access Without Explicit Consent</h3>
+      <p class="hot-body">On November 14, 2026, Italy&rsquo;s data protection authority, the Garante, fined Meta €805 million over a Facebook for Android feature that suggests photos and videos from users&rsquo; galleries. The authority found the feature was enabled by default and accessed photos, videos and related metadata without explicit consent, breaching Article 122 of Italy&rsquo;s Privacy Code, which implements the EU ePrivacy Directive. Meta has 60 days to turn the feature off by default and request separate consent; the company plans to appeal and called the fine disproportionate, a spokesperson told Reuters.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          The app accessed Italian users&rsquo; photos, videos, and related metadata without their explicit consent; a single gallery permission covered several functions with different purposes.
+          <span class="hot-tag">Regulator finding · critical</span>
+        </li>
+        <li class="hot-quote">
+          The feature works only after users give permission on their device, and they can change that permission at any time in their settings; the fine is &ldquo;disproportionate.&rdquo;
+          <span class="hot-tag">Company statement · critical of fine</span>
+        </li>
+        <li class="hot-quote">
+          The Bolzano Centro Tutela Consumatori Utenti complaint started the investigation; it advised users to check gallery suggestion settings and app permissions.
+          <span class="hot-tag">Consumer advocate · caution</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：意大利监管机构认定 Facebook 安卓版相册建议功能默认开启、未取得专项同意；罚款约 8.05 亿欧元，Meta 表示将上诉。该调查未涉及相册内容是否用于训练 AI 模型。</p>
+    </article>
+
+  </section>
+
+  <footer>Daily English · Type ③ technology main article + 2 verified hot topics; Translation and Vocabulary hidden by default. Facts summarized from Xinhua and the ASEAN main portal, plus The Hacker News report on the Garante order and Reuters statements, Nov 14–15, 2026.</footer>
+</div>
+
+<script>
+(function(){
+  var bilingual = document.getElementById('bilingual');
+  var vocabBlock = document.getElementById('vocabBlock');
+  var btnTrans = document.getElementById('btnTrans');
+  var btnVocab = document.getElementById('btnVocab');
+  var btnSelf = document.getElementById('btnSelf');
+  var state = { trans: false, vocab: false };
+
+  function render(){
+    bilingual.classList.toggle('no-trans', !state.trans);
+    vocabBlock.classList.toggle('no-vocab', !state.vocab);
+    btnTrans.setAttribute('aria-pressed', String(state.trans));
+    btnTrans.textContent = state.trans ? 'Hide Translation' : 'Show Translation';
+    btnVocab.setAttribute('aria-pressed', String(state.vocab));
+    btnVocab.textContent = state.vocab ? 'Hide Vocabulary' : 'Show Vocabulary';
+    var allShown = state.trans && state.vocab;
+    btnSelf.setAttribute('aria-pressed', String(allShown));
+    btnSelf.textContent = allShown ? 'English Only' : 'Show All';
+  }
+  btnTrans.addEventListener('click', function(){ state.trans = !state.trans; render(); });
+  btnVocab.addEventListener('click', function(){ state.vocab = !state.vocab; render(); });
+  btnSelf.addEventListener('click', function(){
+    if(state.trans && state.vocab){ state.trans = false; state.vocab = false; }
+    else { state.trans = true; state.vocab = true; }
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

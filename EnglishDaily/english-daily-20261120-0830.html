@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily English reader: a CS-themed short piece plus two verified international hot topics.">
+<title>Why a Slow Build Slows Down the Whole Team — Daily English</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3Crect x='13' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6f3ec; --card:#fffdf9; --trans:#edf1ea;
+    --ink:#22271f; --muted:#667063; --line:#d9d3c2;
+    --accent:#356b5a; --accent-soft:#e2ece6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; padding:24px 16px 56px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{padding:18px 4px 18px;border-bottom:1px solid var(--line)}
+  .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
+  .meta span::before{content:"·";margin-right:8px;color:var(--line)}
+  .meta span:first-child::before{content:"";margin:0}
+  h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:26px;line-height:1.35;max-width:24em}
+  @media(min-width:768px){h1{font-size:32px}}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 4px 4px}
+  .controls button{
+    min-height:44px;padding:9px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--accent);background:var(--card);color:var(--accent);
+    font-size:13.5px;font-weight:600;font-family:inherit;
+  }
+  .controls button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--accent);margin:26px 4px 12px}
+  .label .rule{flex:1;height:1px;background:var(--line)}
+
+  .bilingual{display:grid;gap:16px}
+  @media(min-width:860px){
+    .bilingual{grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+    .bilingual.no-trans{grid-template-columns:1fr}
+  }
+  .en-col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .zh-col{background:var(--trans);border-radius:10px;padding:18px 20px}
+  .bilingual.no-trans .zh-col{display:none}
+  .en-col p{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.85;margin-bottom:14px}
+  .en-col p:last-child{margin-bottom:0}
+  .zh-col p{font-size:15px;color:#33382f;margin-bottom:14px}
+  .zh-col p:last-child{margin-bottom:0}
+  .col-title{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+
+  .vocab-block.no-vocab{display:none}
+  .vocab{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.vocab{grid-template-columns:1fr 1fr}}
+  .v-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .v-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .v-word{font-weight:700;font-size:15.5px}
+  .v-pos{font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px}
+  .v-mean{font-size:14px;margin-top:4px}
+  .v-use{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .hot-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .hot-item h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.4;margin-bottom:8px}
+  .hot-body{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.85;margin-bottom:10px}
+  .hot-quotes{list-style:none;display:grid;gap:10px}
+  .hot-quote{background:var(--trans);border-radius:8px;padding:10px 12px;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75}
+  .hot-tag{display:inline-block;font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px;margin-top:6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .hot-note{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="meta">
+      <span>Main: Type ③ Tech / CS</span>
+      <span>Topic: CI Pipeline · Build Feedback</span>
+      <span>~104 words</span>
+      <span>Hot: 2 items</span>
+      <span>2026-11-20 08:30</span>
+    </div>
+    <h1>Why a Slow Build Slows Down the Whole Team</h1>
+  </header>
+
+  <div class="controls" role="group" aria-label="Reading view toggles">
+    <button id="btnTrans" type="button" aria-pressed="false">Show Translation</button>
+    <button id="btnVocab" type="button" aria-pressed="false">Show Vocabulary</button>
+    <button id="btnSelf" type="button" aria-pressed="false">Show All</button>
+  </div>
+
+  <div class="label"><span>English Text</span><span class="rule"></span></div>
+  <section class="bilingual no-trans" id="bilingual">
+    <div class="en-col">
+      <p>When a project grows, even a small delay in the build pipeline affects everyone. A slow compile means feedback arrives late, so developers switch tasks to stay productive. Context switching then makes the next bug fix slower than it should be, and the queue of waiting changes grows.</p>
+      <p>Teams usually fix this by separating checks. Fast unit tests run on every commit, while slower integration tests wait in a nightly job. Cached dependencies and incremental builds also keep repeated runs short. The goal is not to remove tests, but to give each developer an answer quickly enough to keep moving.</p>
+    </div>
+    <div class="zh-col">
+      <div class="col-title">中文译文</div>
+      <p>项目做大之后，构建流水线上哪怕一点小延迟，都会影响到每个人。编译慢意味着反馈来得晚，开发者只能切换到别的任务来保持效率。而上下文切换又会让下一次修 bug 比本该有的速度更慢，等待处理的改动队列也越积越长。</p>
+      <p>团队通常通过拆分检查来解决这个问题：快速的单元测试在每次提交时运行，较慢的集成测试则放到夜间任务里执行。依赖缓存和增量构建也能让重复运行保持较短耗时。目标不是删掉测试，而是让每位开发者尽快得到结果，从而继续推进工作。</p>
+    </div>
+  </section>
+
+  <div class="vocab-block no-vocab" id="vocabBlock">
+    <div class="label"><span>Key Vocabulary &amp; Phrases</span><span class="rule"></span></div>
+    <section class="vocab">
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">pipeline</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">流水线；（CI/CD）构建管线</div>
+        <div class="v-use">build pipeline 构建流水线；CI pipeline 持续集成管线。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">feedback</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">反馈；回传结果</div>
+        <div class="v-use">feedback arrives late 反馈来得晚；不可数名词，不加 an。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">context switching</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">上下文切换；同时处理多件事的状态切换</div>
+        <div class="v-use">区别于 task switching；在工程语境中指在不同任务/代码之间来回切换。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">queue</span><span class="v-pos">n. / v.</span></div>
+        <div class="v-mean">队列；排队等待</div>
+        <div class="v-use">the queue of waiting changes 等待处理的改动队列；动词搭配 queue up。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">commit</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">（版本控制中的）一次提交</div>
+        <div class="v-use">on every commit 每次提交时；动词也作 commit，指提交改动。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">incremental build</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">增量构建；只重新编译改动部分</div>
+        <div class="v-use">反义 full build / clean build 全量构建；incremental 意为“增量的”。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">dependency</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">依赖项；依赖库</div>
+        <div class="v-use">cached dependencies 缓存的依赖；复数 dependencies 更常用。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">keep moving</span><span class="v-pos">phr.</span></div>
+        <div class="v-mean">保持推进；不停滞</div>
+        <div class="v-use">keep moving 口语中也指“继续往前走”；近义 stay productive。</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="label"><span>Hot Topics</span><span class="rule"></span></div>
+  <section class="hot-topics">
+
+    <article class="hot-item">
+      <h3>Anthropic Debuts on Nasdaq; ANT Closes 17% Above Its IPO Price as AI Stocks Pull Back</h3>
+      <p class="hot-body">On November 19, 2026, Anthropic, PBC began trading on the Nasdaq Global Select Market under the symbol &ldquo;ANT,&rdquo; the largest initial public offering in U.S. history. Shares were priced at $83.00 before the first trade, which came at 11:51 a.m. at $111.50, a 34.3% premium to the IPO price. The stock then faded through the session and finished the IPO day at $97.17, up 17.07% from the IPO price but down 14.3% from its debut market price. Across the market, the S&amp;P 500 closed at 7,176, down 2.02%, and the Nasdaq Composite closed at 23,879, down 2.25%; large-cap AI and cloud names were broadly lower, with Amazon down 3.87%, Meta down 3.27% and Alphabet down 3.46%. Reporting from Nasdaq/Motley Fool notes Alphabet holds nearly 14% of Anthropic, close to its 15% ownership cap, worth about $175 billion based on the ANT closing price.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          Shares debuted on the NASDAQ just before noon, priced at $111.50/share. The AI heavyweight&rsquo;s shares finished their IPO day at a closing price of $97.17/share, after opening at $111.50/share.
+          <span class="hot-tag">Nasdaq / Motley Fool market report · factual</span>
+        </li>
+        <li class="hot-quote">
+          The S&amp;P 500 closed at 7,176, down 2.02%, while the Nasdaq Composite closed at 23,879, down 2.25%, showing broad pressure across large-cap AI and cloud names.
+          <span class="hot-tag">Nasdaq / Motley Fool market report · cautious</span>
+        </li>
+        <li class="hot-quote">
+          Given Alphabet&rsquo;s nearly 14% ownership of Anthropic, some investors likely pulled money out of Alphabet to buy Anthropic on its debut day.
+          <span class="hot-tag">Analyst market note · neutral</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：ANT 首日高开低走，但较 83 美元发行价仍收涨约 17%；同日美股大盘重挫逾 2%，大型 AI 与云股普遍回落。Alphabet 持有 Anthropic 近 14% 股份，按收盘价账面价值约 1,750 亿美元。</p>
+    </article>
+
+    <article class="hot-item">
+      <h3>NVIDIA and Microsoft Expand Full-Stack AI Collaboration From Azure to Windows PCs at Ignite</h3>
+      <p class="hot-body">On November 19, 2026, at Microsoft Ignite, NVIDIA and Microsoft announced an expanded full-stack collaboration to help organizations build, customize and deploy intelligent applications, spanning next-generation infrastructure on Azure, industrial systems and Windows PCs. Per NVIDIA&rsquo;s official release, NVIDIA Vera Rubin NVL72 systems run on Azure to provide a foundation for inference, agents and large-scale training, while confidential computing is extended to bare-metal and rack-scale deployments to protect models and data in processing. Microsoft&rsquo;s Foundry AI platform will offer NVIDIA&rsquo;s open Nemotron models together with fine-tuning and custom-model deployment; the two companies cited an EY case in which Nemotron classified purchase records, improving accuracy by 55% on evaluation data at one-fifteenth the cost of a proprietary model. Outside the cloud, Azure Local supports Nemotron 3.5 and the RTX PRO 6000 Blackwell GPU, edge coverage extends to Jetson Thor and Jetson Orin systems, and local AI on Windows PCs, including NVIDIA RTX Spark systems, was also demonstrated.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          NVIDIA and Microsoft are extending their full-stack collaboration to help organizations build, customize and deploy intelligent applications — from next-generation infrastructure on Azure to industrial systems and Windows PCs.
+          <span class="hot-tag">NVIDIA Newsroom release · company statement · factual</span>
+        </li>
+        <li class="hot-quote">
+          Vera Rubin NVL72 systems run on Azure, providing a foundation for inference, agents and large-scale training; confidential computing is extended to bare-metal and rack scale to protect models and data while they are being processed.
+          <span class="hot-tag">Company release materials · factual</span>
+        </li>
+        <li class="hot-quote">
+          In the cited EY case, Nemotron was used to classify purchase records, delivering a 55% accuracy improvement on evaluation data at one-fifteenth the cost of a proprietary model.
+          <span class="hot-tag">Customer case, per the two companies · supportive</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：合作覆盖云端 Azure、企业本地设备与 Windows PC 终端三层；Nemotron 是英伟达开源模型，RTX Spark 面向桌面本地 AI。EY 案例中的精度与成本数据由两家公司披露。</p>
+    </article>
+
+  </section>
+
+  <footer>Daily English · Type ③ tech/CS piece + 2 verified hot topics; Translation and Vocabulary hidden by default. Facts summarized from the NVIDIA Newsroom release, NVIDIA/Microsoft Ignite materials, Nasdaq/Motley Fool market reports, Nov 19–20, 2026.</footer>
+</div>
+
+<script>
+(function(){
+  var bilingual = document.getElementById('bilingual');
+  var vocabBlock = document.getElementById('vocabBlock');
+  var btnTrans = document.getElementById('btnTrans');
+  var btnVocab = document.getElementById('btnVocab');
+  var btnSelf = document.getElementById('btnSelf');
+  var state = { trans: false, vocab: false };
+
+  function render(){
+    bilingual.classList.toggle('no-trans', !state.trans);
+    vocabBlock.classList.toggle('no-vocab', !state.vocab);
+    btnTrans.setAttribute('aria-pressed', String(state.trans));
+    btnTrans.textContent = state.trans ? 'Hide Translation' : 'Show Translation';
+    btnVocab.setAttribute('aria-pressed', String(state.vocab));
+    btnVocab.textContent = state.vocab ? 'Hide Vocabulary' : 'Show Vocabulary';
+    var allShown = state.trans && state.vocab;
+    btnSelf.setAttribute('aria-pressed', String(allShown));
+    btnSelf.textContent = allShown ? 'English Only' : 'Show All';
+  }
+  btnTrans.addEventListener('click', function(){ state.trans = !state.trans; render(); });
+  btnVocab.addEventListener('click', function(){ state.vocab = !state.vocab; render(); });
+  btnSelf.addEventListener('click', function(){
+    if(state.trans && state.vocab){ state.trans = false; state.vocab = false; }
+    else { state.trans = true; state.vocab = true; }
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

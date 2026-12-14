@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily English reader: IELTS-style technology essay plus two verified international hot topics.">
+<title>Will AI Replace Human Creativity? — Daily English</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3Crect x='13' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6f3ec; --card:#fffdf9; --trans:#edf1ea;
+    --ink:#22271f; --muted:#667063; --line:#d9d3c2;
+    --accent:#356b5a; --accent-soft:#e2ece6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; padding:24px 16px 56px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{padding:18px 4px 18px;border-bottom:1px solid var(--line)}
+  .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
+  .meta span::before{content:"·";margin-right:8px;color:var(--line)}
+  .meta span:first-child::before{content:"";margin:0}
+  h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:26px;line-height:1.35;max-width:24em}
+  @media(min-width:768px){h1{font-size:32px}}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 4px 4px}
+  .controls button{
+    min-height:44px;padding:9px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--accent);background:var(--card);color:var(--accent);
+    font-size:13.5px;font-weight:600;font-family:inherit;
+  }
+  .controls button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--accent);margin:26px 4px 12px}
+  .label .rule{flex:1;height:1px;background:var(--line)}
+
+  .bilingual{display:grid;gap:16px}
+  @media(min-width:860px){
+    .bilingual{grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+    .bilingual.no-trans{grid-template-columns:1fr}
+  }
+  .en-col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .zh-col{background:var(--trans);border-radius:10px;padding:18px 20px}
+  .bilingual.no-trans .zh-col{display:none}
+  .en-col p{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.85;margin-bottom:14px}
+  .en-col p:last-child{margin-bottom:0}
+  .zh-col p{font-size:15px;color:#33382f;margin-bottom:14px}
+  .zh-col p:last-child{margin-bottom:0}
+  .col-title{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+
+  .vocab-block.no-vocab{display:none}
+  .vocab{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.vocab{grid-template-columns:1fr 1fr}}
+  .v-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .v-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .v-word{font-weight:700;font-size:15.5px}
+  .v-pos{font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px}
+  .v-mean{font-size:14px;margin-top:4px}
+  .v-use{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .hot-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .hot-item h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.4;margin-bottom:8px}
+  .hot-body{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.85;margin-bottom:10px}
+  .hot-quotes{list-style:none;display:grid;gap:10px}
+  .hot-quote{background:var(--trans);border-radius:8px;padding:10px 12px;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75}
+  .hot-tag{display:inline-block;font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px;margin-top:6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .hot-note{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="meta">
+      <span>Main: Type ① IELTS 6.5–7.5 Essay</span>
+      <span>Topic: Technology · Creativity</span>
+      <span>~150 words</span>
+      <span>Hot: 2 items</span>
+      <span>2026-11-19 08:30</span>
+    </div>
+    <h1>Will AI Replace Human Creativity?</h1>
+  </header>
+
+  <div class="controls" role="group" aria-label="Reading view toggles">
+    <button id="btnTrans" type="button" aria-pressed="false">Show Translation</button>
+    <button id="btnVocab" type="button" aria-pressed="false">Show Vocabulary</button>
+    <button id="btnSelf" type="button" aria-pressed="false">Show All</button>
+  </div>
+
+  <div class="label"><span>English Text</span><span class="rule"></span></div>
+  <section class="bilingual no-trans" id="bilingual">
+    <div class="en-col">
+      <p>Artificial intelligence can now generate poems, images and short films in seconds, leading some to claim creativity will soon be replaced. While these tools are efficient, I see them as assistants rather than substitutes for original thought.</p>
+      <p>AI systems learn from existing works and recombine familiar patterns; they lack lived experience, emotion and the context that give art meaning. A model may produce a polished painting, but it cannot draw on personal grief, joy or social struggle, which often power meaningful work. Human creators also decide what deserves to be made and why, choices shaped by values.</p>
+      <p>AI can nonetheless widen creative access: beginners may use it to sketch ideas, experiment with styles or overcome a blank page. It supports rather than replaces the creative process. In conclusion, AI will transform how people create, but genuine creativity remains rooted in human perspective and intention.</p>
+    </div>
+    <div class="zh-col">
+      <div class="col-title">中文译文</div>
+      <p>人工智能如今能在几秒钟内生成诗歌、图像和短片，让一些人断言创造力很快将被取代。尽管这些工具效率很高，我认为它们更像是助手，而不是原创思想的替代品。</p>
+      <p>AI 系统从既有作品中学习并重新组合熟悉的模式；它们缺乏亲身经历、情感以及赋予艺术以意义的语境。一个模型或许能画出技法精致的画作，却无法借助个人的悲伤、喜悦或社会抗争——而这些往往正是有意义作品的力量来源。人类创作者还会判断什么值得被创作、以及为何创作，这些选择由价值观塑造。</p>
+      <p>尽管如此，AI 可以扩大创作的可及性：初学者可以用它勾勒想法、尝试不同风格，或克服面对空白页面的困境。它支持而非取代创作过程。总之，AI 会改变人们创作的方式，但真正的创造力始终扎根于人的视角与意图。</p>
+    </div>
+  </section>
+
+  <div class="vocab-block no-vocab" id="vocabBlock">
+    <div class="label"><span>Key Vocabulary &amp; Phrases</span><span class="rule"></span></div>
+    <section class="vocab">
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">substitute</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">替代品；替代者</div>
+        <div class="v-use">a substitute for original thought 原创思想的替代品；近义 replacement。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">recombine</span><span class="v-pos">v.</span></div>
+        <div class="v-mean">重新组合；重组</div>
+        <div class="v-use">recombine familiar patterns 重组熟悉的模式；名词 recombination。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">lived experience</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">亲身经历；生活阅历</div>
+        <div class="v-use">区别于 abstract experience；指一个人真实经历过的人生体验。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">context</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">背景；语境；文化情境</div>
+        <div class="v-use">cultural context 文化语境；in context 在语境中，反义 out of context。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">draw on</span><span class="v-pos">phr. v.</span></div>
+        <div class="v-mean">凭借；利用（经历、资源、经验）</div>
+        <div class="v-use">draw on personal grief and joy 借助个人的悲伤与喜悦；后接名词，不接从句。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">intention</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">意图；创作意图</div>
+        <div class="v-use">human perspective and intention 人的视角与意图；形容词 intentional（有意的）。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">widen access</span><span class="v-pos">phr.</span></div>
+        <div class="v-mean">扩大可及性；降低参与门槛</div>
+        <div class="v-use">widen creative access 让更多人能够参与创作；近义 lower the barrier to entry。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">nonetheless</span><span class="v-pos">adv.</span></div>
+        <div class="v-mean">然而；尽管如此</div>
+        <div class="v-use">用于句首或句中转折，与 nevertheless、however 同义，语气更正式。</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="label"><span>Hot Topics</span><span class="rule"></span></div>
+  <section class="hot-topics">
+
+    <article class="hot-item">
+      <h3>Anthropic Prices IPO at $83 a Share; ANT Begins Nasdaq Trading on November 19</h3>
+      <p class="hot-body">On November 18, 2026, Anthropic, PBC announced it had priced its initial public offering of Class A common stock at $83.00 per share, above the $70–$78 range marketed to investors. The offering covers 980,000,000 shares: 956,351,354 sold by Anthropic and 23,648,646 sold by certain selling stockholders. Shares are expected to begin trading on the Nasdaq Global Select Market on November 19, 2026 under the symbol &ldquo;ANT,&rdquo; with the offering closing November 20 subject to customary conditions; underwriters hold a 30-day option for up to 147,000,000 additional shares. Reporting consistent across CNBC, Yahoo Finance, the Wall Street Journal, Reuters and TechCrunch put the raise at about $81.3 billion, surpassing SpaceX&rsquo;s record IPO earlier this year, with an implied valuation above $1.4 trillion. Anchor investors including Google, Nvidia, AMD, Broadcom, Micron, Microsoft and TSMC had agreed to buy $26 billion of stock at the IPO price.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          Today Anthropic, PBC priced its initial public offering of its Class A common stock at $83.00 per share. The shares are expected to begin trading on the Nasdaq Global Select Market on November 19, 2026 under the symbol &ldquo;ANT.&rdquo;
+          <span class="hot-tag">Anthropic company announcement · factual</span>
+        </li>
+        <li class="hot-quote">
+          The deal raised $81.3bn, surpassing SpaceX&rsquo;s record-setting IPO earlier this year. The $83 outcome sits well above the top of that band.
+          <span class="hot-tag">Financial News / CNBC market report · supportive of demand</span>
+        </li>
+        <li class="hot-quote">
+          A group of anchor investors, including Google, Nvidia, AMD, Broadcom, Micron, Microsoft and TSMC, had agreed to buy $26bn of stock at the IPO price, underscoring how directly Anthropic&rsquo;s customers and suppliers are tied to its public listing.
+          <span class="hot-tag">Market analysis · supportive</span>
+        </li>
+        <li class="hot-quote">
+          History shows that buying IPO stocks on day 1 comes with subsequent volatility.
+          <span class="hot-tag">Nasdaq / Motley Fool analyst commentary · cautious</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：Anthropic 为 Claude 模型开发商；本次发行定价高于推介区间，募资规模刷新美股 IPO 纪录，市场同时关注上市首日波动、芯片与云厂商锚定投资关系，以及高利率环境下的 AI 估值。</p>
+    </article>
+
+    <article class="hot-item">
+      <h3>Microsoft and Intel Expand Long-Term Azure Infrastructure Deal; Microsoft Is First Announced EMIB Customer</h3>
+      <p class="hot-body">On November 17, 2026, Microsoft (Nasdaq: MSFT) and Intel (Nasdaq: INTC) announced a long-term agreement expanding their decades-long collaboration to advance Azure infrastructure for growing cloud and AI demand. Under the release, Microsoft is the first company to announce use of Intel Foundry&rsquo;s EMIB&trade; (Embedded Multi-die Interconnect Bridge) advanced packaging technology for Azure first-party silicon. The agreement confirms multi-year Intel Xeon supply capacity, including instances of next-generation server CPUs codenamed Diamond Rapids, and extends collaboration across the Azure roadmap and Intel-based Azure hardware systems. The partners will also work on Xeon with Compute Express Link (CXL) memory, Intel QuickAssist (QAT) and confidential computing: disclosed tests show up to 2.3x greater performance in Azure M-series v4 virtual machines with CXL memory and Intel Flat Memory Mode on Xeon 6 processors, and up to 2.5x faster SQL backups through the first QAT-enabled cloud VMs.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          Our customers need infrastructure built around the workloads that matter to them. Our longstanding collaboration with Intel brings together advanced packaging, custom compute, memory and security capabilities to support Azure compute and continued innovation across Azure.
+          <span class="hot-tag">Saurabh Dighe, CVP Azure System &amp; Architecture, Microsoft · executive statement · supportive</span>
+        </li>
+        <li class="hot-quote">
+          Microsoft and Intel share a clear view of where AI infrastructure is headed—increasingly complex systems designed through the co-optimization of silicon, packaging, compute memory and software.
+          <span class="hot-tag">Naga Chandrasekaran, EVP/CTO/COO, Intel Foundry · executive statement · supportive</span>
+        </li>
+        <li class="hot-quote">
+          Through use of our advanced packaging capabilities with EMIB to scale future generations of Azure infrastructure, Intel and Microsoft can combine the flexibility of heterogeneous integration with the manufacturing scale required for the AI era.
+          <span class="hot-tag">Intel Foundry executive · executive statement · supportive</span>
+        </li>
+        <li class="hot-quote">
+          The deal arrives as hyperscalers seek advanced-packaging supply beyond established TSMC CoWoS capacity amid rising AI demand.
+          <span class="hot-tag">Seeking Alpha market context · neutral</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：EMIB 是英特尔的芯粒间先进封装技术；微软自研 Azure 芯片采用该封装，同时锁定多年至强服务器处理器供应。合作还涉及 CXL 内存、QAT 加速与机密计算，属于超大规模云厂商为 AI 算力提前储备硬件供应链的安排。</p>
+    </article>
+
+  </section>
+
+  <footer>Daily English · Type ① IELTS-style essay + 2 verified hot topics; Translation and Vocabulary hidden by default. Facts summarized from Anthropic&rsquo;s IPO announcement, Financial News/CNBC, Nasdaq/Motley Fool, the Microsoft Source release and PRNewswire/Seeking Alpha, Nov 17–19, 2026.</footer>
+</div>
+
+<script>
+(function(){
+  var bilingual = document.getElementById('bilingual');
+  var vocabBlock = document.getElementById('vocabBlock');
+  var btnTrans = document.getElementById('btnTrans');
+  var btnVocab = document.getElementById('btnVocab');
+  var btnSelf = document.getElementById('btnSelf');
+  var state = { trans: false, vocab: false };
+
+  function render(){
+    bilingual.classList.toggle('no-trans', !state.trans);
+    vocabBlock.classList.toggle('no-vocab', !state.vocab);
+    btnTrans.setAttribute('aria-pressed', String(state.trans));
+    btnTrans.textContent = state.trans ? 'Hide Translation' : 'Show Translation';
+    btnVocab.setAttribute('aria-pressed', String(state.vocab));
+    btnVocab.textContent = state.vocab ? 'Hide Vocabulary' : 'Show Vocabulary';
+    var allShown = state.trans && state.vocab;
+    btnSelf.setAttribute('aria-pressed', String(allShown));
+    btnSelf.textContent = allShown ? 'English Only' : 'Show All';
+  }
+  btnTrans.addEventListener('click', function(){ state.trans = !state.trans; render(); });
+  btnVocab.addEventListener('click', function(){ state.vocab = !state.vocab; render(); });
+  btnSelf.addEventListener('click', function(){
+    if(state.trans && state.vocab){ state.trans = false; state.vocab = false; }
+    else { state.trans = true; state.vocab = true; }
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

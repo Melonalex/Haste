@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daily English reader: API rate limiting systems essay plus international hot topics.">
+<title>How Rate Limiting Protects a Public API — Daily English</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3Crect x='13' y='4' width='8' height='16' rx='1.5' fill='none' stroke='%23356b5a' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#f6f3ec; --card:#fffdf9; --trans:#edf1ea;
+    --ink:#22271f; --muted:#667063; --line:#d9d3c2;
+    --accent:#356b5a; --accent-soft:#e2ece6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; padding:24px 16px 56px;
+  }
+  .wrap{max-width:920px;margin:0 auto}
+  header{padding:18px 4px 18px;border-bottom:1px solid var(--line)}
+  .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
+  .meta span::before{content:"·";margin-right:8px;color:var(--line)}
+  .meta span:first-child::before{content:"";margin:0}
+  h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:700;font-size:26px;line-height:1.35;max-width:24em}
+  @media(min-width:768px){h1{font-size:32px}}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 4px 4px}
+  .controls button{
+    min-height:44px;padding:9px 16px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--accent);background:var(--card);color:var(--accent);
+    font-size:13.5px;font-weight:600;font-family:inherit;
+  }
+  .controls button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  .label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--accent);margin:26px 4px 12px}
+  .label .rule{flex:1;height:1px;background:var(--line)}
+
+  .bilingual{display:grid;gap:16px}
+  @media(min-width:860px){
+    .bilingual{grid-template-columns:1fr 1fr;align-items:start;gap:22px}
+    .bilingual.no-trans{grid-template-columns:1fr}
+  }
+  .en-col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .zh-col{background:var(--trans);border-radius:10px;padding:18px 20px}
+  .bilingual.no-trans .zh-col{display:none}
+  .en-col p{font-family:Georgia,"Times New Roman",serif;font-size:16.5px;line-height:1.85;margin-bottom:14px}
+  .en-col p:last-child{margin-bottom:0}
+  .zh-col p{font-size:15px;color:#33382f;margin-bottom:14px}
+  .zh-col p:last-child{margin-bottom:0}
+  .col-title{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:10px}
+
+  .vocab-block.no-vocab{display:none}
+  .vocab{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.vocab{grid-template-columns:1fr 1fr}}
+  .v-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px}
+  .v-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .v-word{font-weight:700;font-size:15.5px}
+  .v-pos{font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px}
+  .v-mean{font-size:14px;margin-top:4px}
+  .v-use{font-size:13px;color:var(--muted);margin-top:4px}
+
+  .hot-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .hot-item h3{font-family:Georgia,"Times New Roman",serif;font-size:19px;line-height:1.4;margin-bottom:8px}
+  .hot-body{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.85;margin-bottom:10px}
+  .hot-quotes{list-style:none;display:grid;gap:10px}
+  .hot-quote{background:var(--trans);border-radius:8px;padding:10px 12px;font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75}
+  .hot-tag{display:inline-block;font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:999px;margin-top:6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .hot-note{font-size:13px;color:var(--muted);margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="meta">
+      <span>Main: Type ③ Tech / CS</span>
+      <span>Topic: Backend Systems · API Reliability</span>
+      <span>~130 words</span>
+      <span>Hot: 2 items</span>
+      <span>2026-11-18 08:30</span>
+    </div>
+    <h1>How Rate Limiting Protects a Public API</h1>
+  </header>
+
+  <div class="controls" role="group" aria-label="Reading view toggles">
+    <button id="btnTrans" type="button" aria-pressed="false">Show Translation</button>
+    <button id="btnVocab" type="button" aria-pressed="false">Show Vocabulary</button>
+    <button id="btnSelf" type="button" aria-pressed="false">Show All</button>
+  </div>
+
+  <div class="label"><span>English Text</span><span class="rule"></span></div>
+  <section class="bilingual no-trans" id="bilingual">
+    <div class="en-col">
+      <p>When a public API grows, a busy client can send more requests than the system expects. Rate limiting caps how many calls a client may make in a fixed window, measured per user, per IP, or per API key.</p>
+      <p>The server keeps a counter or sliding window for each client. Once the limit is reached, it returns a 429 Too Many Requests status instead of spending more CPU or memory. A token bucket often beats a hard cutoff: it allows short bursts while controlling the long-term rate.</p>
+      <p>Done well, rate limiting keeps the service available for everyone and exposes abuse early. The hard parts are choosing a sensible limit, returning useful headers, and retrying politely instead of hammering the endpoint after being blocked.</p>
+    </div>
+    <div class="zh-col">
+      <div class="col-title">中文译文</div>
+      <p>当一个公开 API 规模扩大，忙碌的客户端可能发出超出系统预期的请求。限流会在固定时间窗口内限制单个客户端可调用的次数，统计口径可以按用户、按 IP 地址，也可以按 API 密钥。</p>
+      <p>服务器为每个客户端维护一个计数器或滑动窗口。一旦达到上限，就返回 429 Too Many Requests（请求过多）状态码，而不再消耗更多 CPU 或内存。令牌桶往往比硬性截断更好：它允许短时突发流量，同时控制长期调用频率。</p>
+      <p>限流设计得当，能让服务对所有人保持可用，并尽早暴露滥用行为。真正的难点在于：设定合理的上限、返回有用的响应头，以及在被限流后礼貌重试，而不是反复猛打接口。</p>
+    </div>
+  </section>
+
+  <div class="vocab-block no-vocab" id="vocabBlock">
+    <div class="label"><span>Key Vocabulary &amp; Phrases</span><span class="rule"></span></div>
+    <section class="vocab">
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">rate limiting</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">限流；对单位时间内的请求数量设置上限</div>
+        <div class="v-use">apply rate limiting to the public API 对公开 API 实施限流。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">guardrail</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">护栏；引申为防止系统失控的防护机制</div>
+        <div class="v-use">act as a guardrail against overload 充当防过载的护栏。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">sliding window</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">滑动窗口；随时间推移滚动的统计区间</div>
+        <div class="v-use">对比 fixed window（固定窗口）：滑动窗口在边界处更平滑。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">status code</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">HTTP 状态码；429 表示 Too Many Requests 请求过多</div>
+        <div class="v-use">return a 429 status 返回 429 状态码；200 成功、404 未找到。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">token bucket</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">令牌桶；一种允许短时突发的经典限流算法</div>
+        <div class="v-use">each request consumes one token 每个请求消耗一枚令牌。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">burst</span><span class="v-pos">n./v.</span></div>
+        <div class="v-mean">突发；短时间内集中到来的大量请求</div>
+        <div class="v-use">allow short bursts 允许短时突发；burst traffic 突发流量。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">abuse</span><span class="v-pos">n.</span></div>
+        <div class="v-mean">滥用；此处指超量或恶意调用接口</div>
+        <div class="v-use">detect abuse early 尽早发现滥用；动词 abuse 后接宾语。</div>
+      </div>
+      <div class="v-item">
+        <div class="v-head"><span class="v-word">hammer an endpoint</span><span class="v-pos">phrase</span></div>
+        <div class="v-mean">反复猛打某个接口；高频重复请求同一地址</div>
+        <div class="v-use">don't hammer the endpoint after being blocked 被限流后不要再猛打接口。</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="label"><span>Hot Topics</span><span class="rule"></span></div>
+  <section class="hot-topics">
+
+    <article class="hot-item">
+      <h3>NVIDIA Reports Record $115.8B Revenue; Data Center Sales Rise 110% as After-Hours Shares Climb</h3>
+      <p class="hot-body">On November 17, 2026, NVIDIA reported fiscal Q3 2027 results for the quarter ended October 25, 2026, according to the company's Newsroom release and Nasdaq/Motley Fool market coverage. Revenue reached $115.8 billion, up 20% from the previous quarter and 103% from a year earlier; Data Center revenue was $107.6 billion, up 21% sequentially and 110% year over year. GAAP and non-GAAP gross margins were 74.8% and 74.9%, respectively; GAAP diluted EPS was $2.70 and non-GAAP diluted EPS $2.68. The Vera Rubin NVL72 platform has begun shipping, described as the fastest product ramp in the company's history, with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius. NVIDIA guided Q4 FY2027 revenue to about $130.0 billion, plus or minus 3%, assuming no Data Center compute revenue from China. The stock closed at $155.46, down 0.44%, then rose in extended trading after the results beat Wall Street estimates.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          &ldquo;Our momentum is real. NVIDIA is an exceptional technology leader, powered by the relentless innovation of our people. Vera Rubin is off to an explosive start, our roadmap is on track and our ambition has never been greater.&rdquo;
+          <span class="hot-tag">Colette Kress, interim CEO and EVP/CFO · supportive</span>
+        </li>
+        <li class="hot-quote">
+          Vera Rubin NVL72 ramped production and began shipping, the fastest product ramp in the company's history, with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius.
+          <span class="hot-tag">NVIDIA company statement · factual</span>
+        </li>
+        <li class="hot-quote">
+          Q4 FY2027 revenue is expected to be $130.0 billion, plus or minus 3%; NVIDIA is not assuming any Data Center compute revenue from China in its outlook; gross margins are expected between 71.0% and 72.0%.
+          <span class="hot-tag">NVIDIA official guidance · factual</span>
+        </li>
+        <li class="hot-quote">
+          The record revenue blew past Wall Street expectations, and the roughly $130 billion Q4 forecast was ahead of estimates; shares climbed in after-hours trading after the report, even as the stock had slipped ahead of the release.
+          <span class="hot-tag">Nasdaq / Motley Fool market report · supportive</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：这是黄仁勋辞任后英伟达首份财报，营收首次单季突破千亿美元，数据中心业务同比翻倍；盘后股价回升，市场焦点转向中国数据中心收入缺失假设与新一代 Vera Rubin 机架爬坡。</p>
+    </article>
+
+    <article class="hot-item">
+      <h3>US Issues New Rules to Block China's Indirect Access to AI Chips via Third-Country Data Centers</h3>
+      <p class="hot-body">On November 16, 2026, the Trump administration issued new rules to restrict remote access to advanced U.S. computing chips and servers, according to an Associated Press report from Washington. The rules, published by the Commerce Department's Bureau of Industry and Security and effective immediately, are aimed at closing loopholes that let companies rent American-built processing power through data centers in third countries. Overseas data centers serving companies in China, Russia, Iran and Cuba must identify their end users; chip sales to Indonesia, Malaysia, Singapore, Thailand or Brazil face additional case-by-case licensing requirements because those countries &ldquo;present a higher-than-normal risk of diversion.&rdquo; The rule follows scrutiny of remote-computing arrangements and the Nvidia-linked export-control case involving Singapore-based Megaspeed International, which AP says provided compute to Chinese companies through chips housed in Southeast Asian data centers, including facilities in Malaysia.</p>
+      <ul class="hot-quotes">
+        <li class="hot-quote">
+          &ldquo;The rule is designed to ensure that existing restrictions on access to sensitive American technology cannot be circumvented through remote computing arrangements involving data centers in third countries.&rdquo;
+          <span class="hot-tag">Bureau of Industry and Security statement · regulatory</span>
+        </li>
+        <li class="hot-quote">
+          Overseas data centers serving companies in China, Russia, Iran and Cuba must identify their end users; sales of chips for Indonesia, Malaysia, Singapore, Thailand or Brazil carry additional case-by-case licensing requirements for higher diversion risk.
+          <span class="hot-tag">AP summary of the new rule · factual</span>
+        </li>
+        <li class="hot-quote">
+          Current &ldquo;physical export controls&rdquo; do not apply to remote access, allowing China to &ldquo;access our tech through the cloud&rdquo; and giving it &ldquo;a real tool to sidestep&rdquo; U.S. export restrictions.
+          <span class="hot-tag">Rep. Michael Lawler, R-NY, US lawmaker · supportive of tighter controls</span>
+        </li>
+        <li class="hot-quote">
+          The rule was issued days after Nvidia co-founder Jensen Huang resigned amid scrutiny of his ties to a Chinese executive formerly leading Singapore-based Megaspeed International, suspected of diverting advanced Nvidia chips to China in violation of U.S. export controls.
+          <span class="hot-tag">AP news report · cautious</span>
+        </li>
+      </ul>
+      <p class="hot-note">中文背景：新规即时生效，把管控从实物出口延伸到云端远程租用算力；东南亚多国被列为转移风险较高地区，对华数据中心算力通道面临更严审批。</p>
+    </article>
+
+  </section>
+
+  <footer>Daily English · Type ③ backend-systems essay + 2 verified hot topics; Translation and Vocabulary hidden by default. Facts summarized from the NVIDIA Newsroom, Nasdaq/Motley Fool, and AP News, Nov 16–17, 2026.</footer>
+</div>
+
+<script>
+(function(){
+  var bilingual = document.getElementById('bilingual');
+  var vocabBlock = document.getElementById('vocabBlock');
+  var btnTrans = document.getElementById('btnTrans');
+  var btnVocab = document.getElementById('btnVocab');
+  var btnSelf = document.getElementById('btnSelf');
+  var state = { trans: false, vocab: false };
+
+  function render(){
+    bilingual.classList.toggle('no-trans', !state.trans);
+    vocabBlock.classList.toggle('no-vocab', !state.vocab);
+    btnTrans.setAttribute('aria-pressed', String(state.trans));
+    btnTrans.textContent = state.trans ? 'Hide Translation' : 'Show Translation';
+    btnVocab.setAttribute('aria-pressed', String(state.vocab));
+    btnVocab.textContent = state.vocab ? 'Hide Vocabulary' : 'Show Vocabulary';
+    var allShown = state.trans && state.vocab;
+    btnSelf.setAttribute('aria-pressed', String(allShown));
+    btnSelf.textContent = allShown ? 'English Only' : 'Show All';
+  }
+  btnTrans.addEventListener('click', function(){ state.trans = !state.trans; render(); });
+  btnVocab.addEventListener('click', function(){ state.vocab = !state.vocab; render(); });
+  btnSelf.addEventListener('click', function(){
+    if(state.trans && state.vocab){ state.trans = false; state.vocab = false; }
+    else { state.trans = true; state.vocab = true; }
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
